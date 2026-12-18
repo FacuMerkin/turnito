@@ -1,0 +1,4 @@
+.playwright-cli/
+.impeccable/mocks/
+.impeccable/decision-payload.json
+.impeccable/review/

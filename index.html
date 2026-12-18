@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turnito · Turnos para tu peluquería sin atender el teléfono</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230f7a43'/%3E%3Cpath d='M9 11.5h14M16 11.5V24' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='23' cy='22' r='2.2' fill='%23fff'/%3E%3C/svg%3E">
+<meta name="description" content="Tus clientes reservan solos desde un link que compartís por WhatsApp e Instagram. Vos seguís cortando.">
+<style>
+@font-face{font-family:"Figtree";font-style:normal;font-weight:300 900;font-display:swap;src:url("assets/fonts/figtree-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Figtree";font-style:normal;font-weight:300 900;font-display:swap;src:url("assets/fonts/figtree-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root{
+  --ink:#111827; --ink-2:#4b5563; --ink-3:#6b7280;
+  --line:#e5e7eb; --bg:#ffffff; --bg-2:#f6f7f9;
+  --accent:#0f7a43; --accent-hover:#0b6436; --accent-soft:#e8f5ee;
+  --radius:14px; --wrap:1160px;
+  --ease-out:cubic-bezier(0.23, 1, 0.32, 1);
+  --shadow:0 1px 2px rgba(17,24,39,.06),0 12px 32px -12px rgba(17,24,39,.18);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Figtree",system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:18px;line-height:1.55;font-variant-numeric:tabular-nums}
+::selection{background:var(--accent-soft);color:var(--ink)}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+h1,h2,h3{line-height:1.08;letter-spacing:-.025em;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.6rem,5.6vw,4.5rem);font-weight:800}
+h2{font-size:clamp(2rem,3.6vw,2.9rem);font-weight:800}
+h3,.h3{font-size:1.2rem;font-weight:700;letter-spacing:-.01em;line-height:1.08}
+p{margin:0}
+
+/* Botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 26px;border-radius:999px;font:inherit;font-weight:700;font-size:1.02rem;text-decoration:none;cursor:pointer;border:1.5px solid transparent;transition:background-color .15s ease,border-color .15s ease,transform .15s var(--ease-out)}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-hover)}
+.btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--ink-3)}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+
+/* Nav */
+header{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid transparent;transition:border-color .2s}
+header.scrolled{border-bottom-color:var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.25rem;text-decoration:none;letter-spacing:-.02em}
+.nav-links{display:flex;align-items:center;gap:28px;font-weight:600;font-size:.98rem}
+.nav-links a:not(.btn){text-decoration:none;color:var(--ink-2)}
+.nav-links a:not(.btn):hover{color:var(--ink)}
+.nav .btn{min-height:42px;padding:0 18px;font-size:.95rem}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding-top:72px;padding-bottom:96px}
+.hero p.lead{font-size:1.22rem;color:var(--ink-2);margin:24px 0 36px;max-width:34ch}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+.hero-note{margin-top:20px;font-size:.92rem;color:var(--ink-3)}
+
+/* Celular con la demo */
+.phone{justify-self:center;width:min(100%,360px);background:var(--ink);border-radius:46px;padding:12px;box-shadow:var(--shadow)}
+.screen{background:#fff;border-radius:36px;overflow:hidden;min-height:620px;display:grid;grid-template-rows:auto 1fr}
+.bk-body,.done{grid-row:2;grid-column:1}
+.bk-head{padding:28px 22px 18px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center}
+.avatar{width:44px;height:44px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:800;flex:none}
+.bk-head strong{display:block;font-size:1rem;line-height:1.2}
+.bk-head span{font-size:.82rem;color:var(--ink-3)}
+.tag{margin-left:auto;font-size:.72rem;font-weight:700;color:var(--ink-2);background:var(--bg-2);border:1px solid var(--line);border-radius:999px;padding:3px 9px}
+.bk-body{padding:18px 22px 22px;display:flex;flex-direction:column;gap:18px;transition:opacity 200ms var(--ease-out),transform 200ms var(--ease-out)}
+.bk-label{font-size:.78rem;font-weight:700;color:var(--ink-3);margin-bottom:8px}
+.services{display:flex;flex-direction:column;gap:8px}
+.chip,.svc,.slot{font:inherit;cursor:pointer;background:#fff;border:1.5px solid var(--line);color:var(--ink);border-radius:12px;transition:border-color .15s,background-color .15s,color .15s}
+.svc{display:flex;justify-content:space-between;align-items:center;padding:11px 14px;font-size:.92rem;font-weight:600;text-align:left}
+.svc small{color:var(--ink-3);font-weight:500}
+.days{display:flex;gap:6px}
+.chip{flex:1;padding:8px 0;font-size:.8rem;font-weight:600;line-height:1.25}
+.chip b{display:block;font-size:1.02rem}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.slot{padding:9px 0;font-size:.9rem;font-weight:600}
+.slot:disabled{color:#b6bcc6;background:var(--bg-2);text-decoration:line-through;cursor:not-allowed}
+.svc:hover,.chip:hover,.slot:not(:disabled):hover{border-color:var(--ink-3)}
+[aria-pressed="true"]{border-color:var(--accent)!important;background:var(--accent-soft)!important;color:var(--accent)!important}
+[aria-pressed="true"] small{color:inherit}
+.bk-foot{margin-top:auto}
+.bk-foot .btn{width:100%}
+.done{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px 26px;gap:14px;opacity:0;transform:translateY(8px) scale(.97);visibility:hidden;transition:opacity 200ms var(--ease-out),transform 200ms var(--ease-out),visibility 0s linear 200ms}
+.done .check{width:60px;height:60px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;opacity:0;transform:scale(.8);transition:opacity 200ms var(--ease-out),transform 300ms var(--ease-out)}
+.done .check path{stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset 250ms var(--ease-out)}
+.done p{color:var(--ink-2);font-size:.95rem}
+.done button{background:none;border:0;font:inherit;color:var(--accent);font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.screen.is-done .bk-body{opacity:0;transform:scale(.97);visibility:hidden;transition:opacity 200ms var(--ease-out),transform 200ms var(--ease-out),visibility 0s linear 200ms}
+.screen.is-done .done{opacity:1;transform:none;visibility:visible;transition:opacity 250ms var(--ease-out) 60ms,transform 250ms var(--ease-out) 60ms,visibility 0s}
+.screen.is-done .check{opacity:1;transform:none;transition-delay:120ms}
+.screen.is-done .check path{stroke-dashoffset:0;transition-delay:260ms}
+
+/* Secciones */
+section{padding:96px 0}
+.alt{background:var(--bg-2)}
+.section-head{max-width:620px;margin-bottom:48px}
+.section-head p{color:var(--ink-2);margin-top:16px;font-size:1.12rem}
+
+.how{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:28px}
+.steps li{display:grid;grid-template-columns:40px 1fr;gap:16px}
+.steps .n{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font-weight:800;font-size:.95rem}
+.steps p{color:var(--ink-2);margin-top:4px}
+
+.agenda{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.agenda-head{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid var(--line)}
+.agenda-head strong{font-size:1.02rem}
+.agenda ul{list-style:none;margin:0;padding:6px 0}
+.agenda li{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;padding:12px 22px;font-size:.95rem}
+.agenda li+li{border-top:1px solid var(--line)}
+.agenda time{font-weight:700}
+.agenda .who small{display:block;color:var(--ink-3);font-size:.84rem}
+.pill{font-size:.76rem;font-weight:700;border-radius:999px;padding:3px 10px;background:var(--accent-soft);color:var(--accent)}
+.pill.free{background:var(--bg-2);color:var(--ink-3)}
+
+.wa{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+.wa-chat{background:#ece5dd;border-radius:var(--radius);padding:28px 24px;display:flex;flex-direction:column;gap:10px}
+.bubble{max-width:88%;background:#fff;border-radius:12px 12px 12px 4px;padding:12px 14px;font-size:.95rem;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.bubble.me{align-self:flex-end;background:#d9fdd3;border-radius:12px 12px 4px 12px}
+.bubble time{display:block;text-align:right;font-size:.72rem;color:var(--ink-2);margin-top:4px}
+.wa-list{list-style:none;padding:0;margin:28px 0 0;display:flex;flex-direction:column;gap:14px}
+.wa-list li{display:flex;gap:12px;color:var(--ink-2)}
+.wa-list svg{flex:none;margin-top:4px;color:var(--accent)}
+
+/* CTA final */
+.cta{text-align:center}
+.cta h2{max-width:16ch;margin:0 auto}
+.cta > .wrap > p{color:var(--ink-2);margin:16px auto 36px;max-width:46ch;font-size:1.12rem}
+.signup{max-width:520px;margin:0 auto;text-align:left}
+.signup label{display:block;font-weight:700;font-size:.92rem;margin-bottom:8px}
+.field{display:flex;gap:10px}
+.field input{flex:1;min-width:0;min-height:52px;border:1.5px solid var(--line);border-radius:999px;padding:0 20px;font:inherit;color:var(--ink);background:#fff;caret-color:var(--accent)}
+.field input::placeholder{color:var(--ink-3)}
+.field input:hover{border-color:var(--ink-3)}
+.field input:focus-visible{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.field input[aria-invalid="true"]{border-color:#c2410c}
+.hint{margin-top:10px;font-size:.92rem;color:var(--ink-3);min-height:1.5em;overflow-wrap:anywhere}
+.hint strong{color:var(--ink)}
+.hint.error{color:#c2410c}
+.hint.ok{color:var(--accent)}
+
+footer{border-top:1px solid var(--line);padding:32px 0;color:var(--ink-3);font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media (max-width:900px){
+  .hero,.how,.wa{grid-template-columns:1fr;gap:48px}
+  .hero{padding-top:40px;padding-bottom:72px}
+  .nav-links a:not(.btn){display:none}
+  section{padding:72px 0}
+}
+@media (max-width:480px){
+  .field{flex-direction:column}
+  .agenda li{grid-template-columns:52px 1fr;}
+  .agenda .pill{grid-column:2;justify-self:start}
+}
+@media (prefers-reduced-motion:reduce){
+  .bk-body,.done,.done .check,.screen.is-done .bk-body,.screen.is-done .done{transform:none!important}
+  .done .check path{stroke-dashoffset:0}
+  .btn:active{transform:none}
+}
+</style>
+</head>
+<body>
+
+<header id="top">
+  <div class="wrap nav">
+    <a class="logo" href="#" aria-label="Turnito, inicio">
+      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0f7a43"/><path d="M9 11.5h14M16 11.5V24" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="23" cy="22" r="2.2" fill="#fff"/></svg>
+      Turnito
+    </a>
+    <nav class="nav-links" aria-label="Principal">
+      <a href="#como-funciona">Cómo funciona</a>
+      <a href="#whatsapp">Recordatorios</a>
+      <a class="btn btn-primary" href="#empezar">Creá tu link</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div>
+      <h1>Tus clientes reservan solos. Vos seguí cortando.</h1>
+      <p class="lead">Turnito te da un link de turnos para compartir por WhatsApp e Instagram. Sin llamadas, sin audios y sin turnos pisados.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#empezar">Creá tu link</a>
+        <a class="btn btn-ghost" href="#como-funciona">Ver cómo funciona</a>
+      </div>
+      <p class="hero-note">Probá la reserva en el celular de ejemplo: así la ve tu cliente.</p>
+    </div>
+
+    <div class="phone">
+      <div class="screen" id="booking" aria-label="Ejemplo de reserva de turno">
+        <div class="bk-head">
+          <div class="avatar" aria-hidden="true">BT</div>
+          <div><strong>Barbería El Tano</strong><span>Av. Corrientes 4321</span></div>
+          <span class="tag">Ejemplo</span>
+        </div>
+        <div class="bk-body">
+          <div>
+            <div class="bk-label" id="lbl-svc">Servicio</div>
+            <div class="services" role="group" aria-labelledby="lbl-svc">
+              <button class="svc" type="button" data-svc="Corte" aria-pressed="true">Corte <small>30 min</small></button>
+              <button class="svc" type="button" data-svc="Corte y barba" aria-pressed="false">Corte y barba <small>45 min</small></button>
+              <button class="svc" type="button" data-svc="Barba" aria-pressed="false">Barba <small>20 min</small></button>
+            </div>
+          </div>
+          <div>
+            <div class="bk-label" id="lbl-day">Día</div>
+            <div class="days" role="group" aria-labelledby="lbl-day" id="days"></div>
+          </div>
+          <div>
+            <div class="bk-label" id="lbl-slot">Horario</div>
+            <div class="slots" role="group" aria-labelledby="lbl-slot" id="slots"></div>
+          </div>
+          <div class="bk-foot">
+            <button class="btn btn-primary" type="button" id="confirm" disabled>Elegí un horario</button>
+          </div>
+        </div>
+        <div class="done" role="status" aria-live="polite">
+          <div class="check" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+          <p class="h3" id="done-title">¡Turno reservado!</p>
+          <p id="done-text"></p>
+          <button type="button" id="again">Reservar otro</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="alt" id="como-funciona">
+    <div class="wrap how">
+      <div>
+        <div class="section-head">
+          <h2>Tu agenda se llena mientras trabajás</h2>
+          <p>Lo configurás una vez y después no lo tocás más.</p>
+        </div>
+        <ol class="steps">
+          <li><span class="n">1</span><div><h3>Cargá tus servicios y horarios</h3><p>Corte, barba, color: lo que hagas, con cuánto dura cada uno y quién lo hace.</p></div></li>
+          <li><span class="n">2</span><div><h3>Compartí tu link</h3><p>Ponelo en la bio de Instagram, en el estado de WhatsApp o mandalo cuando te pidan turno.</p></div></li>
+          <li><span class="n">3</span><div><h3>Mirá el día en el celular</h3><p>Los turnos aparecen solos en tu agenda. Nadie reserva un horario que ya está tomado.</p></div></li>
+        </ol>
+      </div>
+      <div class="agenda" aria-label="Ejemplo de agenda del día">
+        <div class="agenda-head"><strong>Hoy, martes</strong><span class="tag">Ejemplo</span></div>
+        <ul>
+          <li><time>10:00</time><span class="who">Martín G.<small>Corte</small></span><span class="pill">Reservó por link</span></li>
+          <li><time>10:30</time><span class="who">Lucía R.<small>Corte y barba</small></span><span class="pill">Reservó por link</span></li>
+          <li><time>11:15</time><span class="who">Libre<small>&nbsp;</small></span><span class="pill free">Disponible</span></li>
+          <li><time>11:45</time><span class="who">Nico P.<small>Barba</small></span><span class="pill">Reservó por link</span></li>
+          <li><time>12:15</time><span class="who">Javier S.<small>Corte</small></span><span class="pill">Reservó por link</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="whatsapp">
+    <div class="wrap wa">
+      <div class="wa-chat" aria-label="Ejemplo de recordatorio por WhatsApp">
+        <div class="bubble">Hola Martín 👋 Te recordamos tu turno de <strong>Corte</strong> mañana a las <strong>10:00</strong> en Barbería El Tano. ¿Venís?<time>18:02</time></div>
+        <div class="bubble me">Sí, voy!<time>18:05</time></div>
+        <div class="bubble">¡Genial! Te esperamos.<time>18:05</time></div>
+      </div>
+      <div>
+        <h2>Menos faltazos, sin mandar un mensaje</h2>
+        <p style="color:var(--ink-2);margin-top:16px;font-size:1.12rem">Turnito le escribe a cada cliente el día anterior para confirmar el turno. Si no puede venir, lo libera y otro lo reserva.</p>
+        <ul class="wa-list">
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Recordatorio automático por WhatsApp.</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>El cliente confirma o cancela con un toque.</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>El horario liberado vuelve a estar disponible en tu link.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt cta" id="empezar">
+    <div class="wrap">
+      <h2>Dejá de atender el teléfono con las tijeras en la mano</h2>
+      <p>Escribí el nombre de tu negocio y mirá cómo queda tu link.</p>
+      <form class="signup" id="signup" novalidate>
+        <label for="biz">Nombre de tu negocio</label>
+        <div class="field">
+          <input id="biz" name="biz" type="text" autocomplete="organization" placeholder="Ej.: Barbería El Tano" maxlength="60" aria-describedby="hint">
+          <button class="btn btn-primary" type="submit">Creá tu link</button>
+        </div>
+        <p class="hint" id="hint" aria-live="polite">Tu link: <strong>turnito.app/tu-negocio</strong></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Turnito · Turnos para peluquerías y barberías de barrio</span>
+    <span>Producto inventado para una demo. Los datos de ejemplo no son reales.</span>
+  </div>
+</footer>
+
+<script>
+// Demo de reserva: datos de ejemplo, nada se guarda.
+const $ = s => document.querySelector(s);
+const DAYS = ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+const TIMES = ['10:00','10:30','11:00','11:30','12:00','15:00','15:30','16:00','16:30'];
+const state = { svc: 'Corte', day: 0, slot: null };
+
+function pick(group, btn) {
+  group.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+}
+
+function renderDays() {
+  const today = new Date();
+  $('#days').innerHTML = '';
+  for (let i = 0; i < 4; i++) {
+    const d = new Date(today); d.setDate(today.getDate() + i);
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip';
+    b.setAttribute('aria-pressed', String(i === state.day));
+    b.innerHTML = `${i === 0 ? 'Hoy' : DAYS[d.getDay()]}<b>${d.getDate()}</b>`;
+    b.dataset.label = i === 0 ? 'hoy' : `el ${DAYS[d.getDay()].toLowerCase()} ${d.getDate()}`;
+    b.onclick = () => { state.day = i; state.slot = null; pick($('#days'), b); renderSlots(); };
+    $('#days').append(b);
+  }
+}
+
+function renderSlots() {
+  $('#slots').innerHTML = '';
+  const now = new Date().toTimeString().slice(0, 5);
+  TIMES.forEach((t, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'slot'; b.textContent = t;
+    b.setAttribute('aria-pressed', 'false');
+    // Ocupados de ejemplo, distintos por día.
+    if ((i + state.day * 2) % 4 === 1) { b.disabled = true; b.setAttribute('aria-label', `${t}, ocupado`); }
+    // Hoy no se ofrecen horarios que ya pasaron.
+    else if (state.day === 0 && t <= now) { b.disabled = true; b.setAttribute('aria-label', `${t}, ya pasó`); }
+    b.onclick = () => { state.slot = t; pick($('#slots'), b); updateConfirm(); };
+    $('#slots').append(b);
+  });
+  updateConfirm();
+}
+
+function updateConfirm() {
+  const c = $('#confirm');
+  c.disabled = !state.slot;
+  c.textContent = state.slot ? `Reservar ${state.svc.toLowerCase()} a las ${state.slot}` : 'Elegí un horario';
+}
+
+document.querySelectorAll('.svc').forEach(b => b.onclick = () => {
+  state.svc = b.dataset.svc; pick(b.parentElement, b); updateConfirm();
+});
+
+$('#confirm').onclick = () => {
+  const day = $('#days [aria-pressed="true"]').dataset.label;
+  $('#done-text').textContent = `${state.svc}, ${day} a las ${state.slot}. Antes del turno te llega un recordatorio por WhatsApp.`;
+  $('#booking').classList.add('is-done');
+  $('#again').focus();
+};
+$('#again').onclick = () => {
+  state.slot = null; $('#booking').classList.remove('is-done'); renderSlots(); $('#confirm').focus();
+};
+
+renderDays(); renderSlots();
+
+// Link en vivo y envío del formulario.
+const slug = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+const biz = $('#biz'), hint = $('#hint');
+biz.oninput = () => {
+  biz.removeAttribute('aria-invalid'); hint.className = 'hint';
+  hint.innerHTML = `Tu link: <strong></strong>`;
+  hint.querySelector('strong').textContent = `turnito.app/${slug(biz.value) || 'tu-negocio'}`;
+};
+$('#signup').onsubmit = e => {
+  e.preventDefault();
+  if (!slug(biz.value)) {
+    biz.setAttribute('aria-invalid', 'true'); hint.className = 'hint error';
+    hint.textContent = 'Escribí el nombre de tu negocio para armar el link.';
+    biz.focus(); return;
+  }
+  hint.className = 'hint ok';
+  hint.textContent = `Así quedaría: turnito.app/${slug(biz.value)}. Turnito es un producto inventado, así que no se creó nada.`;
+};
+
+// Borde del header al scrollear.
+const header = $('header');
+addEventListener('scroll', () => header.classList.toggle('scrolled', scrollY > 8), { passive: true });
+
+// Autochequeo del slug.
+console.assert(slug('Barbería El Tano!') === 'barberia-el-tano', 'slug');
+console.assert(slug('  ') === '', 'slug vacío');
+</script>
+</body>
+</html>
